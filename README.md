@@ -1,4 +1,4 @@
-# MNIST Classification and Confidence Evaluation
+# Confidence Workbench: What the Model Does When It Doubts
 
 [![Project checks](https://github.com/dw733/mnist-classification-evaluation/actions/workflows/workbench.yml/badge.svg)](https://github.com/dw733/mnist-classification-evaluation/actions/workflows/workbench.yml)
 
@@ -6,7 +6,7 @@ I extended the MNIST experiment beyond a single accuracy score. The workbench co
 
 **Open [workbench.html](workbench.html) after downloading or cloning the repository.** It is self-contained and needs no server, login or CDN. Choose an input condition and actual digit to inspect the error gallery.
 
-## The new comparison
+## The comparison
 
 Every model uses 10 epochs, batch size 128 and the same 48,000 training images. The remaining original training images are split into 6,000 selection and 6,000 calibration images. The separate 10,000-image MNIST test set is evaluated after model selection.
 
@@ -39,9 +39,7 @@ MNIST does not establish performance on work forms, maintenance records or other
 
 ## Original coursework
 
-The original [MLflow training script](assignment3_mnist.py), [coursework report](docs/coursework-report.md) and [DagsHub runs](https://dagshub.com/dw733/assignment3-mnist-mlflow) are retained. Their 50-epoch baseline versus 10-epoch alternatives are historical runs, separate from the equal-budget workbench.
-
-The historical learning-curve image comes from a separate local baseline, not the new workbench.
+This workbench replaced an earlier MLflow training pipeline. That pipeline, its [coursework report](docs/coursework-report.md) and its [DagsHub runs](https://dagshub.com/dw733/assignment3-mnist-mlflow) are kept for record; their 50-epoch baseline versus 10-epoch alternatives are historical runs, separate from the equal-budget workbench. Nothing in the current workbench uses MLflow. The historical learning-curve image below comes from that earlier local baseline, not from the workbench.
 
 ![Historical local-baseline learning curves](assets/tensorboard-learning-curves.png)
 
