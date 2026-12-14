@@ -1,8 +1,10 @@
 # Confidence Workbench: What the Model Does When It Doubts
 
+Coursework-based learning project with assisted development. I’m involved in developing the evaluation and am continuing to review the code and apply what I’m learning about model comparison and calibration.
+
 [![Project checks](https://github.com/dw733/mnist-classification-evaluation/actions/workflows/workbench.yml/badge.svg)](https://github.com/dw733/mnist-classification-evaluation/actions/workflows/workbench.yml)
 
-I extended the MNIST experiment beyond a single accuracy score. The workbench compares four networks under the same training budget, investigates confident mistakes and evaluates a routing policy that flags predictions below a calibrated confidence cutoff for a person before use. This is a simulated routing policy; no completed human review is claimed.
+This project extends the MNIST experiment beyond a single accuracy score. The workbench compares four networks under the same training budget, investigates confident mistakes and evaluates a routing policy that flags predictions below a calibrated confidence cutoff for a person before use. This is a simulated routing policy; no completed human review is claimed.
 
 **Open [workbench.html](workbench.html) after downloading or cloning the repository.** It is self-contained and needs no server, login or CDN. Choose an input condition and actual digit to inspect the error gallery.
 
