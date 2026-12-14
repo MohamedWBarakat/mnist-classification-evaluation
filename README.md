@@ -1,6 +1,8 @@
 # Confidence Workbench: What the Model Does When It Doubts
 
-This project began as coursework. The current independent portfolio workbench was developed with help from AI coding agents. I’m involved in developing that workbench and am continuing to review its code while learning and applying model comparison and calibration.
+This project began as coursework. The current version is an independent portfolio revision.
+
+AI assistance.
 
 [![Project checks](https://github.com/dw733/mnist-classification-evaluation/actions/workflows/workbench.yml/badge.svg)](https://github.com/dw733/mnist-classification-evaluation/actions/workflows/workbench.yml)
 
@@ -49,6 +51,6 @@ This workbench replaced an earlier MLflow training pipeline. That pipeline, its 
 
 ![Historical local-baseline learning curves](assets/tensorboard-learning-curves.png)
 
-[Walkthrough](docs/INTERVIEW_GUIDE.md). The later portfolio workbench and its documentation used AI assistance.
+[Walkthrough](docs/INTERVIEW_GUIDE.md).
 
 [Verification record](docs/VERIFICATION.md)
