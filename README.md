@@ -1,6 +1,6 @@
 # Confidence Workbench: What the Model Does When It Doubts
 
-Coursework-based learning project with assisted development. I’m involved in developing the evaluation and am continuing to review the code and apply what I’m learning about model comparison and calibration.
+Coursework-based learning project developed with help from AI coding agents. I’m involved in developing the evaluation and am continuing to review the code and apply what I’m learning about model comparison and calibration.
 
 [![Project checks](https://github.com/dw733/mnist-classification-evaluation/actions/workflows/workbench.yml/badge.svg)](https://github.com/dw733/mnist-classification-evaluation/actions/workflows/workbench.yml)
 
