@@ -1,6 +1,6 @@
 # Confidence Workbench: What the Model Does When It Doubts
 
-This project began as coursework. The current version is an independent portfolio revision.
+I started this project in class and continued developing it for my portfolio.
 
 I used AI assistance when I ran into problems or gaps in my knowledge.
 
