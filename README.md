@@ -2,7 +2,7 @@
 
 Draw a digit and compare the result with the model’s confidence. A small convolutional network reached **98.43%** on 10,000 MNIST test images. At its calibration cutoff of 0.70, it flagged 182 images. Browser handwriting is a different input, so try changing the shape of a 7.
 
-[Download the interactive demo](https://github.com/dw733/mnist-classification-evaluation/raw/refs/heads/main/draw.html) · Open the saved HTML file in a browser.
+[**Draw a digit**](https://dw733.github.io/applied-data-science-portfolio/digits.html) · [Download HTML](https://github.com/dw733/mnist-classification-evaluation/raw/refs/heads/main/draw.html)
 
 ![MNIST classification and confidence interactive preview](preview.png)
 
