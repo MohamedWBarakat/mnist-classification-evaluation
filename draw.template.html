@@ -1,0 +1,55 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Draw a digit | Mohamed Barakat</title><style>
+*{box-sizing:border-box}body{margin:0;color:#152939;background:#f2f5f7;font:16px/1.52 system-ui,sans-serif;font-variant-numeric:tabular-nums;--ink:#4144a4}main{max-width:1120px;padding:38px 24px;margin:auto}header{display:flex;justify-content:space-between;gap:12px;color:var(--ink);font-size:12px;font-weight:750;letter-spacing:1.5px;text-transform:uppercase;border-bottom:1px solid #cbd5dc;padding-bottom:17px}h1{font-size:clamp(32px,4.4vw,54px);letter-spacing:-.042em;margin:22px 0 8px;line-height:1.08}p{max-width:840px;margin:10px 0 20px;color:#435869}h2{font-size:21px;letter-spacing:-.03em;margin:0 0 14px}section,.box{background:white;border:1px solid #dbe3ea;border-radius:14px;padding:22px;margin:14px 0;min-width:0;overflow:auto}.grid,.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}.stats{grid-template-columns:repeat(auto-fit,minmax(min(100%,195px),1fr));margin:25px 0 12px}.stats div{background:var(--ink);color:white;border-radius:12px;padding:16px 19px}.stats b{display:block;font-size:30px;letter-spacing:-1px}.stats small{color:white;opacity:.95}small,footer{color:#465c6d;font-size:13px}button,select,input{font:inherit;border:1px solid #bacad3;padding:9px 12px;border-radius:8px;background:white;color:inherit;max-width:100%;margin:4px 0}button{background:var(--ink);color:white;cursor:pointer;border:none;font-weight:600}table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:right;padding:9px;border-bottom:1px solid #e3e9eb;white-space:nowrap}td:first-child,th:first-child{text-align:left}th{background:#edf3f5}svg{width:100%;max-height:390px}.bar{display:grid;grid-template-columns:115px 1fr 80px;align-items:center;gap:10px;font-size:14px;margin:10px 0}.bar i{display:block;height:14px;background:var(--ink);border-radius:2px 5px 5px 2px}.bar strong{text-align:right}a{color:var(--ink)}footer{padding:16px 0}label{font-weight:600}button:hover{filter:brightness(1.16)}@media(max-width:650px){main{padding:22px 14px}section{padding:15px}.grid{gap:0}.bar{grid-template-columns:90px 1fr 65px}.stats{grid-template-columns:1fr 1fr;gap:7px}.stats b{font-size:23px}.stats div{padding:12px}}
+</style><main><header><span>Handwriting / MNIST</span><span>Mohamed Barakat</span></header><h1>Draw a digit</h1><p>Try a single number from 0 to 9. A small convolutional network runs in your browser. Your drawing stays on this device.</p><div class="stats" id="stats"></div>
+<div class="grid"><section><h2>Write inside the square</h2><canvas style="width:min(100%,310px);background:#122437;display:block;touch-action:none;border-radius:12px" id="pad" width="280" height="280"></canvas><p><button id="clear">Clear</button> <button id="example">Try a 7</button></p><b id="guess" aria-live="polite"></b></section>
+<section><h2>Model scores</h2><div id="scores"></div><small>MNIST contains scanned digits. Browser drawings can behave differently. An empty canvas receives no prediction.</small></section></div>
+<section><h2>How much goes to review?</h2><p>Explore the fixed test predictions below. The original threshold came from the calibration set. Moving this slider only changes the summary.</p><input id="cut" type="range" aria-label="Threshold index" min="0" max="8"><p id="policy"></p><div id="cal"></div></section></main><script>
+const el=id=>document.getElementById(id), fmt=x=>Number(x).toLocaleString('en-CA',{maximumFractionDigits:2});
+const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+function cards(a){el('stats').innerHTML=a.map(([x,y])=>'<div><small>'+esc(x)+'</small><b>'+esc(y)+'</b></div>').join('')}
+function table(id,h,r){el(id).innerHTML='<table><thead><tr>'+h.map(x=>'<th>'+esc(x)+'</th>').join('')+'</tr></thead><tbody>'+r.map(row=>'<tr>'+row.map(x=>'<td>'+esc(x)+'</td>').join('')+'</tr>').join('')+'</tbody></table>'}
+function bars(id,rows,max=Math.max(...rows.map(r=>r[1]))){el(id).innerHTML=rows.map(([x,y])=>'<div class="bar"><span>'+esc(x)+'</span><i style="width:'+100*y/(max||1)+'%"></i><strong>'+fmt(y)+'</strong></div>').join('')}
+const D=/*RESULT*/;
+
+const W=/*WEIGHTS*/, pad=el('pad'), ctx=pad.getContext('2d');
+function layer(x,n,c,k,m,w,b){
+ const size=(n-k+1)/2, out=new Float32Array(size*size*m);
+ for(let i=0;i<2*size;i++)for(let j=0;j<2*size;j++)for(let f=0;f<m;f++){
+   let sum=b[f];
+   for(let a=0;a<k;a++)for(let d=0;d<k;d++)for(let h=0;h<c;h++)
+     sum+=x[((i+a)*n+j+d)*c+h]*w[((a*k+d)*c+h)*m+f];
+   const pos=((i>>1)*size+(j>>1))*m+f;
+   out[pos]=Math.max(out[pos],sum);
+ }return out
+}
+function infer(x){
+ const z=layer(layer(x,28,1,5,8,W[0],W[1]),12,8,3,16,W[2],W[3]);
+ const logits=W[5].map((b,j)=>z.reduce((s,v,i)=>s+v*W[4][10*i+j],b)/D.temperature);
+ const p=logits.map(v=>Math.exp(v-Math.max(...logits)));return p.map(v=>v/p.reduce((a,b)=>a+b))
+}
+function classify(){
+ const pixels=ctx.getImageData(0,0,280,280).data;
+ let left=280,right=0,top=280,bottom=0;
+ for(let i=0;i<78400;i++)if(pixels[i*4+3]>10){let x=i%280,y=Math.floor(i/280);left=Math.min(left,x);right=Math.max(right,x);top=Math.min(top,y);bottom=Math.max(bottom,y)}
+ if(left>right){el('guess').textContent='Ready for a digit';el('scores').textContent='Draw to see the scores.';return}
+ let tmp=document.createElement('canvas');tmp.width=tmp.height=28;
+ let t=tmp.getContext('2d'),w=right-left+1,h=bottom-top+1,s=20/Math.max(w,h);
+ t.imageSmoothingQuality='high';t.drawImage(pad,left,top,w,h,14-w*s/2,14-h*s/2,w*s,h*s);
+ const p=infer(Array.from(t.getImageData(0,0,28,28).data).filter((_,i)=>i%4===3).map(v=>v/255));
+ const best=Math.max(...p);el('guess').textContent='Top digit '+p.indexOf(best)+' · '+(best*100).toFixed(1)+'%'+(best<D.cutoff?' · Flagged for review':'');bars('scores',p.map((x,i)=>['Digit '+i,100*x]),100)
+}
+ctx.lineWidth=24;ctx.strokeStyle='white';ctx.lineCap=ctx.lineJoin='round';
+let down=false;
+function point(e){let r=pad.getBoundingClientRect();return [(e.clientX-r.left)*280/r.width,(e.clientY-r.top)*280/r.height]}
+pad.onpointerdown=e=>{pad.setPointerCapture(e.pointerId);down=true;ctx.beginPath();ctx.moveTo(...point(e))};
+pad.onpointermove=e=>{if(down){ctx.lineTo(...point(e));ctx.stroke()}};
+pad.onpointerup=pad.onpointercancel=()=>{down=false;classify()};
+el('clear').onclick=()=>{ctx.clearRect(0,0,280,280);classify()};
+el('example').onclick=()=>{ctx.clearRect(0,0,280,280);ctx.beginPath();ctx.moveTo(60,57);ctx.lineTo(212,57);ctx.lineTo(114,237);ctx.stroke();classify()};
+cards([['Test accuracy',D.metrics.accuracy_pct+'%'],['Auto-decided',D.metrics.coverage_pct+'%'],['Flagged for review',10000-D.metrics.accepted],['Parameters',fmt(D.parameters)]]);
+const slider=el('cut');slider.value=D.curve.findIndex(r=>r.threshold===D.cutoff);
+slider.oninput=()=>{const r=D.curve[+slider.value];el('policy').textContent='Threshold '+r.threshold+'   /   '+fmt(10000-r.accepted)+' flagged   /   '+r.accepted_error_pct+'% error among accepted digits.'};slider.oninput();
+table('cal',['Calibration','Mean gap (10 bins)'],[['Original',fmt(D.before.ece*100)+' pp'],['Temperature scaled',fmt(D.after.ece*100)+' pp']]);classify()
+
+</script></html>
