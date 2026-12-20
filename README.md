@@ -2,13 +2,13 @@
 
 Draw a digit and compare the result with the model’s confidence. A small convolutional network reached **98.43%** on 10,000 MNIST test images. At its calibration cutoff of 0.70, it flagged 182 images. Browser handwriting is a different input, so try changing the shape of a 7.
 
-[**Draw a digit**](https://dw733.github.io/applied-data-science-portfolio/digits.html) · [Download HTML](https://github.com/dw733/mnist-classification-evaluation/raw/refs/heads/main/draw.html)
+[**Draw a digit**](https://mohamedwbarakat.github.io/applied-data-science-portfolio/digits.html) · [Download HTML](https://github.com/MohamedWBarakat/mnist-classification-evaluation/raw/refs/heads/main/draw.html)
 
 ![MNIST classification and confidence interactive preview](preview.png)
 
 This follow-up uses the original split and ten epochs. The test set had already been used in the earlier study. I kept the original four-model result separate. For the CNN, temperature scaling and cutoff selection use the same calibration block. [Calibration results](cnn.json) include confidence bins and the coverage curve. In a separate environment, install `requirements-cnn.txt` and run `python cnn.py` to rebuild the drawing page.
 
-[![Project checks](https://github.com/dw733/mnist-classification-evaluation/actions/workflows/workbench.yml/badge.svg)](https://github.com/dw733/mnist-classification-evaluation/actions/workflows/workbench.yml)
+[![Project checks](https://github.com/MohamedWBarakat/mnist-classification-evaluation/actions/workflows/workbench.yml/badge.svg)](https://github.com/MohamedWBarakat/mnist-classification-evaluation/actions/workflows/workbench.yml)
 
 ## Original four-model comparison
 

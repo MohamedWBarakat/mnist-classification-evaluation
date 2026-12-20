@@ -1,4 +1,4 @@
-> Historical coursework run. The current [equal-budget MNIST workbench](https://github.com/dw733/assignment3-mnist) adds a separate selection/calibration split, stress tests and an error gallery. The figures below describe the original tracked experiment.
+> Historical coursework run. The current [equal-budget MNIST workbench](https://github.com/MohamedWBarakat/mnist-classification-evaluation) adds a separate selection/calibration split, stress tests and an error gallery. The figures below describe the original tracked experiment.
 
 # MNIST and Learning Methods
 
@@ -97,7 +97,7 @@ After choosing the baseline using validation performance, I evaluated its saved 
 ## Project addresses
 
 GitHub code repository  
-https://github.com/dw733/assignment3-mnist
+https://github.com/MohamedWBarakat/mnist-classification-evaluation
 
 DagsHub repository  
 https://dagshub.com/dw733/assignment3-mnist-mlflow
