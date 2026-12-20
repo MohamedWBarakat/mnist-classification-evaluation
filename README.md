@@ -57,8 +57,6 @@ This workbench replaced an earlier MLflow training pipeline. That pipeline, its 
 
 ![Historical local-baseline learning curves](assets/tensorboard-learning-curves.png)
 
-[Walkthrough](docs/INTERVIEW_GUIDE.md).
-
 [Verification record](docs/VERIFICATION.md)
 
-Coursework with a personal extension. AI assistance used for development and documentation.
+Coursework with a personal extension.
